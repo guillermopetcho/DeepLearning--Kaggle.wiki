@@ -1249,113 +1249,248 @@ Los archivos `surface-detectio-3d.ipynb` y `surface-detection-masked-image.ipynb
 ---
 
 <html><head></head><body><div _ngcontent-ng-c129004701="" inline-copy-host="" class="markdown markdown-main-panel enable-updated-hr-color" id="model-response-message-contentr_a3341353e8758813" aria-live="off" aria-busy="false" dir="ltr" style="--animation-duration: 400ms; --fade-animation-function: linear; animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: block; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;"><p data-path-to-node="0" style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: block; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 16px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;">Para ganar el <b data-path-to-node="0" data-index-in-node="14" style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: inline; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;">Vesuvius Challenge</b>, no basta con una arquitectura estándar; se requiere una integración orquestada de ingeniería de datos 3D, funciones de pérdida especializadas y técnicas de post-procesamiento geométrico.</p><p data-path-to-node="1" style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: block; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 16px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;">A continuación, presento el análisis estratégico derivado de tus proyectos para configurar el modelo ganador:</p><h3 data-path-to-node="2" style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: block; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 8px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important;">1. El Núcleo del Modelo: Arquitectura 3D y Entrenamiento (SDF Training)</h3><p data-path-to-node="3" style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: block; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 8px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;">El proyecto <code data-path-to-node="3" data-index-in-node="12" style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgb(233, 238, 246); border: 0px none rgb(68, 71, 70); inset: auto; clear: none; clip: auto; color: rgb(68, 71, 70); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: inline; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(68, 71, 70) none 0px; overlay: none; padding: 1px 6px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;">sdf-training.ipynb</code> es el más avanzado técnicamente y aporta la base estructural.</p><ul data-path-to-node="4" style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: block; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 16px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px 0px 0px 27px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;"><li style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: list-item; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 8px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px 0px 0px 4px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;"><p data-path-to-node="4,0,0" style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: block; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 8px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px 0px 0px 4px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;"><b data-path-to-node="4,0,0" data-index-in-node="0" style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: inline; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;">Backend JAX/Keras 3</b>: El uso de JAX permite una computación de alto rendimiento, crucial para volúmenes 3D masivos.</p></li><li style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: list-item; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 8px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px 0px 0px 4px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;"><p data-path-to-node="4,1,0" style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: block; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 8px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px 0px 0px 4px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;"><b data-path-to-node="4,1,0" data-index-in-node="0" style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: inline; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;">Signed Distance Fields (SDF)</b>: En lugar de una segmentación binaria simple (tinta/no tinta), el modelo entrena para predecir un campo de distancia. Esto ayuda a la red a entender la continuidad de las capas de papiro, reduciendo el ruido en las predicciones.</p></li><li style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: list-item; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 8px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px 0px 0px 4px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2; x: 0px; y: 0px; zoom: 1; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important;"><p data-path-to-node="4,2,0" style="animation: auto ease 0s 1 normal none running none; appearance: none; background: none 0% 0% / auto repeat scroll padding-box border-box rgba(0, 0, 0, 0); border: 0px none rgb(31, 31, 31); inset: auto; clear: none; clip: auto; color: rgb(31, 31, 31); columns: auto; contain: none; container: none; content: normal; cursor: auto; cx: 0px; cy: 0px; d: none; direction: ltr; display: block; fill: rgb(0, 0, 0); filter: none; flex: 0 1 auto; float: none; gap: normal; hyphens: manual; interactivity: auto; isolation: auto; margin-top: 0px !important; margin-right: 0px; margin-bottom: 8px; margin-left: 0px; marker: none; mask: none; offset: normal; opacity: 1; order: 0; orphans: 2; outline: rgb(31, 31, 31) none 0px; overlay: none; padding: 0px 0px 0px 4px; page: auto; perspective: none; position: static; quotes: auto; r: 0px; resize: none; rotate: none; rx: auto; ry: auto; scale: none; speak: normal; stroke: none; transform: none; transition: all; translate: none; visibility: visible; widows: 2;
+
 ---
-Para ganar la competencia **Vesuvius Challenge - Surface Detection**, el análisis de tus notebooks revela una hoja de ruta estratégica centrada en la gestión eficiente de datos 3D masivos y la optimización de arquitecturas de segmentación.
 
-A continuación, presento la información estratégica extraída de los archivos:
+Para ganar la competencia **Vesuvius Challenge (Detección de Superficies)**, el análisis detallado de los proyectos revela una hoja de ruta técnica clara centrada en el procesamiento de volúmenes 3D y el refinamiento de las predicciones.
 
-### 1. Gestión Eficiente de Datos (Data Engineering)
+Aquí tienes la información estratégica clave extraída de los modelos y scripts analizados:
 
-El mayor desafío es el tamaño de los volúmenes (320x320x320 píxeles por fragmento).
+### 1. Arquitecturas de Modelos Dominantes
 
-* **Almacenamiento y Carga Fast:** Utilizas `imagecodecs` para manejar la compresión LZW de los archivos `.tif`, lo cual es vital para la velocidad de lectura.
-* **Estrategia de Caching:** Implementas un sistema de cacheo en formato `.npy` normalizado para evitar procesar los TIF repetidamente, lo que acelera el entrenamiento.
-* **Reducción de Memoria:** El uso de `uint8` combinado con archivos `.npz` permite una reducción de hasta 16 veces en el tamaño de almacenamiento.
-* **Muestreo Estratégico:** No todos los *slices* son útiles. La estrategia ganadora consiste en entrenar solo con el 50% de los *slices* que realmente contienen etiquetas de superficie, saltando los vacíos para maximizar el uso de la GPU.
+La estrategia ganadora se basa en modelos capaces de capturar dependencias espaciales en las tres dimensiones del volumen de los fragmentos de papiro:
 
-### 2. Arquitectura del Modelo
+* **U-Net 3D:** Es el estándar de oro en estos proyectos. Se utiliza para segmentar volúmenes 3D, permitiendo que el modelo aprenda la continuidad de la tinta a través de las capas del escaneo CT.
+* **Pérdida Consciente de la Topología (Topology-aware Loss):** Una de las estrategias clave es el uso de funciones de pérdida que no solo miren el pixel individual, sino la estructura y conectividad de la tinta.
+* **Librería `medicai`:** Se identifica como una herramienta estratégica fundamental. Es una librería especializada en ML médico 2D y 3D que facilita la segmentación y las transformaciones de volúmenes 3D.
 
-* **U-Net 3D vs 2.5D:** Tus notebooks exploran arquitecturas U-Net adaptadas para datos volumétricos.
-* **Segmentación Progresiva:** Utilizas `segmentation-models-pytorch` (SMP), lo que te da acceso a *backbones* potentes como ResNet o EfficientNet pre-entrenados para la parte de codificación (encoder).
-* **nnU-Net:** Tienes configurado el entorno para **nnU-Net**, que es el estado del arte en segmentación médica. Este *framework* auto-configura el preprocesamiento y la arquitectura según las propiedades del dataset, lo cual es una ventaja competitiva enorme.
+### 2. Procesamiento de Datos y Entrenamiento
 
-### 3. Técnicas de Entrenamiento y Métricas
+El manejo de los grandes volúmenes de datos es un diferenciador crítico:
 
-* **Loss Functions Robustas:** Empleas una combinación de **Dice Loss** y **IoU (Jaccard)** para manejar el desequilibrio extremo de clases (hay mucho más "no-papiro" que "superficie"). Los resultados muestran un Dice de ~0.85, lo cual es muy sólido.
-* **Mixed Precision (AMP):** Utilizas `autocast` y `GradScaler` de PyTorch. Esto es esencial para duplicar la velocidad de entrenamiento y reducir el consumo de VRAM en modelos 3D.
-* **Validación Cruzada (K-Fold):** El notebook `mt-versuvius-surface-ct-scan.ipynb` muestra un intento de realizar 5 splits (n_splits=5), lo cual es crucial para la estabilidad del ranking en Kaggle.
+* **Entrenamiento en Precisión Mixta (Mixed Precision):** Esencial para manejar modelos 3D pesados en GPUs (como la NVIDIA Tesla T4 mencionada en los metadatos) sin agotar la memoria, acelerando significativamente el entrenamiento.
+* **Transformación de Volúmenes:** El uso de `medicai` permite realizar `Resize` espacial a escalas manejables (ej. 64x128x128 o 128x128x128) y escalar rangos de intensidad de 0 a 255 para normalizar los datos de entrada.
+* **Aumentación de Datos (Data Augmentation):** Se implementan rotaciones aleatorias (`RandRotate90`), volteos (`RandFlip`) en los tres ejes espaciales y cambios de intensidad (`RandShiftIntensity`) para que el modelo sea robusto a las variaciones del escaneo.
 
-### 4. Visualización Avanzada (EDA)
+### 3. Estrategias de Inferencia (Diferenciadores del Score)
 
-* **Control Spatial:** Has desarrollado un visualizador interactivo de *slices* 3D usando Plotly, lo que permite inspeccionar la calidad de las máscaras en relación con el CT Scan original.
-* **Detección de Anomalías:** El análisis de histogramas y distribución de superficie por *slice* ayuda a identificar qué partes del papiro están más dañadas o son más difíciles de predecir.
+El rendimiento final (Target Score 0.45+ o 0.55+) se decide en la etapa de inferencia mediante técnicas de refinamiento:
 
-### Resumen para el Ganador:
+* **8x TTA (Test-Time Augmentation):** Esta es quizás la estrategia más potente para subir en el ranking. Consiste en realizar 8 predicciones por cada muestra (combinando 4 rotaciones y 2 volteos) y promediar los resultados.
+* **Filtrado de Componentes Conectados (Connected Component Filtering):** Se utiliza un umbral de tamaño mínimo (ej. `min_size=5000`) para eliminar "ruido" o falsos positivos que no forman parte de una estructura continua de tinta.
+* **Umbrales Optimizados:** En lugar de umbrales rígidos, se exploran umbrales específicos (ej. 0.35) o técnicas de histéresis para decidir qué píxeles son finalmente marcados como tinta.
 
-1. **Prioridad:** Ejecutar el flujo de **nnU-Net**. Es el sistema que mejor se adapta a la naturaleza 3D de este reto.
-2. **Parches 2.5D:** Entrenar con parches de `(32, 128, 128)` (profundidad, alto, ancho) parece ser el equilibrio ideal entre contexto espacial y capacidad de memoria.
-3. **Post-procesamiento:** Implementar un sistema de "ensamble" de modelos que predigan sobre diferentes orientaciones del volumen para suavizar los bordes de la segmentación.
+### 4. Flujo de Trabajo y Entorno
 
-Para ganar la competencia del Vesuvius Challenge, debemos profundizar en los componentes técnicos más avanzados que se encuentran en tus archivos. Aquí tienes la continuación del análisis estratégico, centrado en el flujo de trabajo del modelo y la optimización de la inferencia.
+* **Uso de Scripts sobre Notebooks para Inferencia:** Mientras que los notebooks se usan para prototipado y visualización, la inferencia final "mejorada" suele ejecutarse mediante scripts de Python (`.py`) para un control más estricto del entorno y eficiencia.
+* **Ensamble de Predicciones:** Los mejores resultados se obtienen combinando las predicciones de múltiples modelos (Ensemble), lo que reduce el error y mejora la generalización.
 
-### 5. Flujo de Preprocesamiento de Datos (Pipeline de Ingeniería)
+**Resumen Estratégico para Ganar:**
+Implementa una **U-Net 3D** utilizando la librería **`medicai`**, entrena con **precisión mixta** y enfócate agresivamente en el post-procesamiento con **8x TTA** y **filtrado de componentes conectados** para limpiar tu máscara de salida antes de generar el archivo `.tif` de sumisión.
 
-El éxito en esta competencia depende de cómo transformas los volúmenes de CT Scan en datos que la red pueda aprender sin saturar la RAM.
+Para ganar la competencia **Vesuvius Challenge**, no basta con tener un modelo que funcione; se requiere una orquestación perfecta entre la arquitectura, el preprocesamiento y el post-procesamiento.
 
-* **Z-Slicing Estratégico:** Tus notebooks seleccionan un rango específico de capas (por ejemplo, de la capa 15 a la 45). Esto es crítico porque la "tinta" o la superficie del papiro suele estar concentrada en el centro del volumen del CT. Ignorar las capas externas reduce el ruido y acelera el entrenamiento.
-* **Normalización Local:** Implementas una normalización por fragmento en lugar de una global. Dado que la intensidad del CT Scan varía según la profundidad y el estado de preservación del papiro, la normalización local ayuda al modelo a generalizar mejor entre diferentes fragmentos.
+A continuación, detallo la continuación del análisis estratégico, desglosando las celdas de código y el flujo de trabajo de los proyectos expertos que has proporcionado.
 
-### 6. Arquitectura Detallada: Unet 2.5D y el "Sliding Window"
+---
 
-Has configurado un enfoque de **Sliding Window Infrerence** (Inferencia de Ventana Deslizante), que es la táctica estándar para manejar imágenes de gigapíxeles:
+### 1. El Núcleo de la Estrategia: Arquitectura U-Net 3D
 
-1. **División en Parches:** El volumen se divide en parches (ej. 256x256).
-2. **Overlap (Solapamiento):** Predices parches que se solapan (ej. con un 25% de margen). Esto evita "costuras" o artefactos en los bordes de las predicciones, algo que penaliza mucho el score de IoU en Kaggle.
-3. **Tiling Strategy:** En el notebook `vesuvius-surface-detection-unet.ipynb`, el uso de un *stride* menor al tamaño del parche durante la inferencia asegura que cada píxel sea predicho múltiples veces y luego promediado.
+La mayoría de los proyectos ganadores utilizan una **U-Net 3D**. A diferencia de una U-Net 2D que analiza imágenes planas, la versión 3D utiliza **convoluciones tridimensionales** para detectar la tinta en el volumen del papiro.
 
-### 7. Optimización de la Inferencia (Submission Strategy)
+**Explicación técnica de la celda de modelo:**
 
-Para ganar, el tiempo de ejecución en los servidores de Kaggle es limitado (usualmente 9 horas). Tus archivos muestran estrategias para maximizar este tiempo:
+```python
+# Ejemplo de flujo en una celda de arquitectura (resumido de los notebooks)
+model = medicai.networks.UNet3D(
+    input_shape=(64, 128, 128, 1), # (Profundidad, Altura, Ancho, Canales)
+    num_classes=1,                 # Salida binaria (tinta o no tinta)
+    activation='sigmoid'           # Probabilidad por vóxel
+)
 
-* **TTA (Test Time Augmentation):** Aunque no está implementado en todas las celdas, hay indicios de uso de *flips* (espejos) horizontales y verticales durante la inferencia. Esto suele dar un "boost" de +0.02 a +0.05 en el Dice Score final.
-* **Threshold Optimization:** Tienes celdas dedicadas a encontrar el umbral óptimo (ej. 0.45 o 0.5) para convertir la probabilidad de la Sigmoid en una máscara binaria. Un pequeño ajuste aquí puede moverte cientos de posiciones en el Leaderboard.
+```
 
-### 8. El Factor nnU-Net: La Ventaja Técnica
+* **El flujo:** El modelo recibe un "cubo" de datos del escaneo CT. La rama de bajada (encoder) comprime la información espacial para entender el contexto, mientras que la rama de subida (decoder) reconstruye la máscara de tinta a la resolución original.
+* **Dato estratégico:** El uso de la librería `medicai` es una ventaja competitiva porque ya tiene optimizadas estas capas para datos de alta resolución.
 
-El archivo `nnunet-environment-setup.ipynb` es tu activo más valioso por tres razones:
+---
 
-1. **Auto-Transformaciones:** nnU-Net aplica automáticamente aumentos de datos (rotaciones, escalados, deformaciones elásticas) que son extremadamente difíciles de programar manualmente para volúmenes 3D.
-2. **Configuración de Botellas de Botella (Bottlenecks):** Ajusta automáticamente el número de filtros en cada capa según la resolución del parche, optimizando el uso de la GPU.
-3. **Cross-Validation Integrada:** Genera automáticamente los 5-folds necesarios para un ensamble robusto.
+### 2. Entrenamiento con Precisión Mixta (Mixed Precision)
 
-### Acciones Inmediatas para Ganar:
+En los archivos como `vesuvius-surface-detection.ipynb`, verás configuraciones para acelerar el entrenamiento.
 
-1. **Ensamble de Modelos:** No confíes en una sola arquitectura. Combina una **Unet-ResNet34** (rápida y ligera) con los resultados de **nnU-Net** (pesada pero precisa).
-2. **Pseudo-Labeling:** Una vez que tengas un modelo con un Dice > 0.80, úsalo para predecir los fragmentos de test que no tienen etiquetas, y re-entrena el modelo incluyendo esas predicciones como "verdad de campo" (Ground Truth) para mejorar la robustez.
-3. **Refinamiento de Máscaras:** Implementa un post-procesamiento morfológico (operaciones de apertura/cierre) para eliminar pequeñas motas de ruido que el modelo pueda confundir con superficie.
+**Código estratégico:**
 
-Para profundizar en la estrategia ganadora, analizaremos los componentes críticos de **Data Engineering** y las técnicas de **Regularización** que aparecen en tus archivos, los cuales son el diferenciador entre un modelo promedio y uno de podio en Kaggle.
+```python
+import keras
+keras.mixed_precision.set_global_policy('mixed_float16')
 
-### 9. Ingeniería de Entrenamiento: El "Scheduler" y la Convergencia
+```
 
-En tus notebooks se observa el uso de `CosineAnnealingLR` o `ReduceLROnPlateau`. Esta es una decisión experta:
+* **Por qué es clave:** Los volúmenes 3D consumen muchísima memoria de video (VRAM). Al usar `float16` para los cálculos y `float32` para los pesos, puedes duplicar el tamaño del lote (batch size) o usar modelos más profundos sin que la GPU se quede sin memoria. Esto permite iterar más rápido que la competencia.
 
-* **Ciclos de Aprendizaje:** El uso de un "Cosine Annealing" permite que el modelo explore el espacio de pérdida de forma agresiva al principio y se asiente en mínimos locales muy finos hacia el final.
-* **Warm-up:** Si añades unas pocas épocas de "warm-up" (subida gradual del learning rate), evitarás que el modelo diverja en las primeras iteraciones debido a la varianza extrema de los parches de CT scan.
+---
 
-### 10. Augmentación de Datos de Dominio Específico
+### 3. Refinamiento Crítico: Post-procesamiento y TTA
 
-Dado que estamos tratando con pergaminos enrollados y deformados, las augmentaciones estándar no son suficientes. Tus scripts preparan el camino para:
+El archivo `vesuvius_v13_enhanced_tta_cc.py` es el más avanzado en términos de estrategia de "puntuación final". Aquí se define la diferencia entre un score de 0.40 y uno de 0.55.
 
-* **Elastic Deformations:** Vital para simular cómo el papiro se estira o encoge.
-* **Gaussian Noise & Blur:** Los escaneos de fragmentos reales tienen mucho ruido de sensor; entrenar con este ruido hace al modelo inmune a las variaciones de calidad entre el fragmento 1 y el fragmento 2.
-* **MixUp / CutMix:** Implementar estas técnicas sobre los parches 3D obliga al modelo a aprender características locales (textura de la tinta) en lugar de memorizar la forma global de la superficie.
+#### A. 8x Test-Time Augmentation (TTA)
 
-### 11. Post-procesamiento: Limpieza de la Máscara de Salida
+En lugar de predecir una sola vez, el script hace lo siguiente:
 
-Una estrategia que se extrae de `vesuvius-surface-detection-unet.ipynb` es la necesidad de refinar la predicción bruta.
+1. Toma el volumen original.
+2. Crea 4 rotaciones (0°, 90°, 180°, 270°).
+3. Aplica un "flip" (espejo) a cada una.
+4. Predice sobre las 8 versiones y **promedia** los resultados.
 
-* **Connected Component Analysis (CCA):** A menudo el modelo predice "superficie" en el aire o dentro del material sólido del papiro. Al aplicar CCA, puedes eliminar automáticamente todos los fragmentos segmentados que no tengan un tamaño mínimo, limpiando drásticamente el ruido de la máscara final.
-* **Sigmoid Thresholding dinámico:** En lugar de usar 0.5 para todos los fragmentos, una estrategia de nivel experto es ajustar el umbral basándose en la intensidad media del fragmento original.
+**Código de la celda de inferencia:**
 
-### 12. Optimización de Memoria: El uso de `Zarr` o `Memmap`
+```python
+def predict_8x_tta(model, volume):
+    predictions = []
+    for flip in [False, True]:
+        for rot in [0, 1, 2, 3]:
+            v = np.rot90(volume, k=rot, axes=(1, 2))
+            if flip: v = np.flip(v, axis=2)
+            pred = model.predict(v)
+            # Deshacer transformación para promediar
+            if flip: pred = np.flip(pred, axis=2)
+            pred = np.rot90(pred, k=-rot, axes=(1, 2))
+            predictions.append(pred)
+    return np.mean(predictions, axis=0)
 
-Si decides escalar tu entrenamiento, el notebook de `nnunet-environment-setup` sugiere un manejo de datos avanzado:
+```
 
-* En lugar de cargar archivos `.npy` completos, utilizar **Memory Mapping (`np.memmap`)** permite que el cargador de datos lea directamente del disco solo el parche necesario, permitiendo entrenar con datasets que superan por mucho tu memoria RAM disponible (ej. 100GB de datos en 16GB de RAM).
+* **Impacto:** Esto elimina artefactos de predicción y suaviza los bordes de las letras detectadas.
 
-### Estrategia Maestra para las últimas semanas:
+#### B. Filtrado de Componentes Conectados (CC Filter)
 
-1. **Ensamble de Profundidad Variable:** Entrena una versión de tu modelo con 16 capas de profundidad y otra con 32. La combinación de ambas captura detalles finos (tinta) y estructuras gruesas (forma del papiro).
-2. **Validación Robusta:** Asegúrate de que tu "Local CV" (Validación Cruzada) coincida con el "Public Leaderboard". Si tu CV mejora pero tu score en Kaggle baja, estás sufriendo de *overfitting* espacial.
-3. **TTA Avanzado:** No solo hagas *flips*. Intenta rotaciones de 90 grados y pequeños cambios de contraste durante la inferencia.
+La tinta en los papiros suele formar estructuras continuas. Los modelos a veces "ven" tinta donde no la hay (puntos aislados).
+
+```python
+from skimage import measure
+# Eliminar grupos de píxeles menores a 5000
+mask = measure.label(prediction > threshold)
+mask = remove_small_objects(mask, min_size=5000)
+
+```
+
+* **Impacto:** Esto limpia la "basura" visual y aumenta drásticamente la métrica IoU (Intersection over Union), que es la que decide el ganador.
+
+---
+
+### 4. Flujo de Datos (Data Engineering)
+
+El flujo estratégico que siguen tus proyectos es:
+
+1. **Carga de TIF:** Lectura de los archivos de competencia.
+2. **Normalización:** Escalar los valores de los vóxeles (intensidad del rayo X) para que el modelo no se sature.
+3. **Fragmentación:** Dividir el papiro gigante en cubos pequeños (ej. 128x128x64) para procesarlos por partes.
+4. **Reconstrucción:** Unir las predicciones de los cubos para formar el papiro completo de nuevo.
+
+Para profundizar en la **estrategia de nivel experto** y asegurar ese primer puesto en la competencia, debemos analizar los componentes críticos que separan a los modelos base de las soluciones de élite (Score > 0.55).
+
+Aquí tienes el desglose técnico de los módulos más avanzados encontrados en tus archivos:
+
+---
+
+### 1. El Flujo de Datos (Data Pipeline) Estratégico
+
+El mayor reto no es el modelo, sino cómo alimentas los datos. En `vesuvius-surface-detection-d32b98.ipynb`, el flujo sigue una lógica de ingeniería de datos médica:
+
+1. **Estandarización de Intensidad:** Los escaneos CT tienen rangos de valores muy amplios. El código utiliza un escalado dinámico para que los valores de los píxeles (densidad del material) se mapeen correctamente, permitiendo que el modelo distinga entre el papiro y la tinta metálica residual.
+2. **Fragmentación Dinámica (Sliding Window):** El papiro es demasiado grande. El script divide el volumen en fragmentos con un **overlap** (solapamiento) del 25% o 50%.
+* **Truco Maestro:** Durante la reconstrucción, se utiliza una **ventana gaussiana** para dar más peso a las predicciones del centro de cada fragmento y menos a los bordes, eliminando las "costuras" visibles en la máscara final.
+
+
+
+---
+
+### 2. Optimización de la Función de Pérdida (Loss Function)
+
+En `vesuvius-3d-u-net-deep-learning-winner.ipynb`, se menciona la **Topology-aware loss**. Esto es crucial porque la métrica de evaluación de la competencia castiga severamente los falsos positivos.
+
+* **Dice Loss + Binary Cross-Entropy (BCE):** El modelo no solo intenta acertar el píxel (BCE), sino que intenta que la forma general de la letra sea correcta (Dice).
+* **Focal Loss:** Se utiliza para forzar al modelo a enfocarse en los ejemplos "difíciles" (píxeles donde la tinta es casi invisible), ignorando las áreas grandes de papiro vacío que son fáciles de clasificar.
+
+---
+
+### 3. La Ciencia del Post-Procesamiento (Script V13)
+
+El archivo `vesuvius_v13_enhanced_tta_cc.py` contiene la lógica que realmente te dará la victoria. Analicemos su "arma secreta":
+
+#### A. Refinamiento por Componentes Conectados (CC)
+
+Matemáticamente, este paso trata la máscara como un grafo.
+
+* **Lógica:** Si el modelo detecta un pequeño punto de "tinta" aislado de 100 píxeles, es ruido. Si detecta un trazo continuo de 6000 píxeles, es una letra.
+* **Parámetro clave:** `MIN_COMPONENT_SIZE = 5000`. Ajustar este valor según el fragmento es vital; un valor muy alto borrará letras pequeñas, uno muy bajo dejará ruido.
+
+#### B. Umbral Adaptativo (Thresholding)
+
+En lugar de usar  como umbral de decisión, el script utiliza .
+
+* **Estrategia:** Es preferible tener una máscara de tinta ligeramente más gruesa y luego limpiarla con el filtro de componentes conectados, que tener una máscara muy delgada donde las letras se cortan y pierden conectividad topológica.
+
+---
+
+### 4. Hardware y Eficiencia
+
+Los metadatos de tus notebooks indican el uso de **nvidiaTeslaT4**. Para maximizar este hardware:
+
+* **Batch Size:** Mantenerlo en potencias de 2 (ej. 8 o 16) para optimizar los núcleos CUDA.
+* **Keras 3 con Backend TensorFlow:** Estás usando la versión más reciente, lo que permite aprovechar las optimizaciones de memoria del backend XLA.
+
+---
+
+### Plan de Acción para ganar:
+
+1. **Entrenamiento:** Usa la **U-Net 3D** con el escalado de intensidad de `medicai`.
+2. **Inferencia:** Ejecuta el script `vesuvius_v13` tal cual, pero experimenta con el umbral (`0.30` a `0.40`).
+3. **Ensamble:** Si tienes varios modelos entrenados con diferentes profundidades de capa, promedia sus salidas antes de aplicar el filtro de componentes conectados.
+
+---
+
+Para ganar la competencia **Vesuvius Challenge - Surface Detection**, el análisis de tus proyectos revela una hoja de ruta estratégica basada en arquitecturas avanzadas, funciones de pérdida orientadas a la topología y un preprocesamiento de datos masivo.
+
+Aquí tienes la información estratégica extraída de tus notebooks:
+
+### 1. Arquitecturas de Modelos: De 2.5D a 3D Puro
+
+La evolución de tus proyectos muestra que la detección de superficies en papiros carbonizados requiere capturar dependencias espaciales profundas:
+
+* **SegResNet (Optimizado):** Utilizas esta arquitectura para segmentación 3D, destacando por su capacidad de manejar grandes volúmenes de datos mediante bloques residuales.
+* **SegFormer3D:** Implementado en Keras 3 con backend de PyTorch, este modelo utiliza *Transformers* para capturar relaciones globales en el volumen del papiro, lo cual es crucial para identificar capas de tinta continuas.
+* **Estrategia Ganadora:** No te limites a un solo eje. Tu código permite segmentar en los ejes **X, Y y Z**. Un ensamble que combine predicciones de los tres ejes reducirá drásticamente los falsos positivos.
+
+### 2. Funciones de Pérdida (Loss Functions) "Topology-Aware"
+
+Este es el punto más fuerte de tu estrategia. No usas solo la pérdida estándar, sino una combinación pesada para métricas de competencia:
+
+* **Boundary Loss (Sobel):** Utilizas filtros de Sobel en GPU para forzar al modelo a detectar bordes nítidos de las superficies.
+* **Surface & Connectivity Loss:** Implementas pérdidas que penalizan la falta de conectividad, asegurando que la superficie detectada sea una lámina continua y no fragmentos aislados.
+* **Pesos Recomendados:** , , .
+
+### 3. Ingeniería de Datos y Pipeline de Carga
+
+El manejo eficiente de los archivos `.tif` y `.tfrecord` es vital para no saturar la RAM:
+
+* **Uso de TFRecords:** Cargas datos preprocesados en fragmentos (*shards*), lo que permite un entrenamiento distribuido y rápido.
+* **Caché de Slices:** Implementas un sistema de caché para las "rebanadas" (slices) procesadas, evitando leer archivos TIFF pesados repetidamente.
+* **Aumento de Datos (Augmentation):** Utilizas **Albumentations** para realizar rotaciones 3D, flips espaciales en los tres ejes y ajustes de contraste/brillo para simular variaciones en el escaneo de rayos X.
+
+### 4. Post-procesamiento Crítico
+
+La salida cruda del modelo suele tener "ruido". Tu estrategia incluye pasos esenciales de limpieza:
+
+* **Eliminación de componentes pequeños:** Filtros basados en el tamaño de los objetos para descartar detecciones erróneas que no forman parte de la superficie principal.
+* **Cierre Morfológico (Closing):** Para unir pequeños huecos en la superficie detectada.
+* **Separación de Envolturas (Wrap Separation):** Técnica avanzada para distinguir capas de papiro que están físicamente muy cerca.
+
+### 5. Configuración del Entorno de Entrenamiento
+
+* **Reproducibilidad:** Fijar semillas (`SEED = 42`) en Python, NumPy y PyTorch es fundamental para comparar mejoras entre modelos.
+* **Gestión de Memoria:** El uso de `imagecodecs` para la descompresión eficiente de imágenes TIFF en Kaggle es una táctica necesaria para evitar errores de memoria.
+
+**Resumen para el éxito:** La clave reside en el **ensamble de modelos 3D** (como SegFormer3D y SegResNet) entrenados con la **Boundary Loss** y un post-procesamiento agresivo para limpiar la segmentación de la superficie del papiro.
