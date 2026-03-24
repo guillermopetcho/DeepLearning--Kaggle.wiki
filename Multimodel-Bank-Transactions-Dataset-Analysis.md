@@ -738,3 +738,50 @@ Sin embargo, como arquitectos de datos buscando la victoria, hemos descubierto q
 
 **Para ganar basándonos en este notebook:** Debemos replicar esta exacta estructura algorítmica, pero reconstruyendo la variable de riesgo Y utilizando lógicas independientes (por ejemplo, transacciones reportadas externamente) o purgando `TransactionAmount` de la matriz de conocimiento. 
 
+<html><head></head><body><p>Analicé el notebook completo como si fuera una <strong>revisión profesional de pipeline de ML clásico para fraude</strong>, evaluando:</p><ul><li><p>estructura del workflow</p></li><li><p>consistencia estadística</p></li><li><p>posibles fugas de información (data leakage)</p></li><li><p>errores conceptuales en el target</p></li><li><p>errores de preprocesamiento</p></li><li><p>errores de validación</p></li><li><p>problemas de diseño de experimento</p></li></ul><p>No es obligatorio que haya errores, pero <strong>sí encontré varios puntos débiles importantes</strong>. Algunos son críticos.</p><hr><h2>✅ 1. ERROR CONCEPTUAL POSIBLE — Target mal definido</h2><p>En Step 8:</p><pre><code class="language-python">target_column = 'HighRiskAmount'
+</code></pre><p>Esto es muy sospechoso.</p><p>Estás usando como target una columna que parece ser:</p><ul><li><p>derivada del monto</p></li><li><p>o heurística</p></li><li><p>o feature del mismo dataset</p></li></ul><p>Esto puede causar:</p><h3>❌ Data leakage indirecto</h3><p>Si <code inline="">HighRiskAmount</code> depende de <code inline="">Amount</code>, <code inline="">TransactionType</code>, etc., entonces el modelo aprende reglas triviales.</p><p>Ejemplo típico:</p><pre><code>HighRiskAmount = Amount &gt; 10000
+</code></pre><p>Entonces el modelo solo aprende:</p><pre><code>if Amount &gt; 10000 → 1
+</code></pre><p>Eso NO es fraude detection real.</p><p>✔ Profesionalmente:</p><blockquote><p>Un target no debe ser función directa de features.</p></blockquote><p>Esto es el error más grave posible.</p><hr><h2>⚠️ 2. Posible DATA LEAKAGE en Feature Engineering</h2><p>En Step 6:</p><pre><code class="language-python">df_fe = df_clean.copy()
+</code></pre><p>Luego haces transformaciones antes del split.</p><p>Si cualquier feature se calcula usando todo el dataset antes del split → fuga.</p><p>Ejemplo peligroso:</p><ul><li><p>encoding global</p></li><li><p>scaling global</p></li><li><p>statistics globales</p></li><li><p>groupby global</p></li></ul><p>Luego en Step 9:</p><pre><code>train_test_split
+</code></pre><p>✔ Correcto sería:</p><pre><code>split primero
+fit solo en train
+transform en test
+</code></pre><p>No vi claramente que estés usando Pipeline, entonces hay riesgo.</p><hr><h2>⚠️ 3. Encoding antes del split (muy común)</h2><p>Step 7:</p><pre><code>df_encoded = ...
+</code></pre><p>Luego Step 9:</p><pre><code>train_test_split
+</code></pre><p>Esto es un error clásico.</p><p>Si haces LabelEncoder / OneHot antes del split:</p><p>→ el encoder ve datos de test<br>→ fuga de información</p><p>Profesionalmente se usa:</p><pre><code>Pipeline
+ColumnTransformer
+fit(train)
+transform(test)
+</code></pre><hr><h2>⚠️ 4. SMOTE aplicado después del scaling (posible problema)</h2><p>Step 10:</p><pre><code>X_train_scaled
+SMOTE.fit_resample(X_train_scaled)
+</code></pre><p>Esto no siempre es incorrecto, pero puede ser subóptimo.</p><p>Correct order suele ser:</p><pre><code>split
+SMOTE
+scale
+</code></pre><p>Porque SMOTE en espacio escalado puede distorsionar distancias.</p><p>No es fatal, pero no es ideal.</p><hr><h2>⚠️ 5. No hay Pipeline → riesgo alto de inconsistencias</h2><p>No vi algo como:</p><pre><code>Pipeline([
+    scaler,
+    encoder,
+    model
+])
+</code></pre><p>Estás manejando:</p><ul><li><p>scaler</p></li><li><p>encoders</p></li><li><p>model</p></li><li><p>smote</p></li></ul><p>por separado.</p><p>Esto genera errores en producción.</p><p>Profesionalmente siempre:</p><pre><code>sklearn.pipeline.Pipeline
+imblearn.pipeline.Pipeline
+</code></pre><hr><h2>⚠️ 6. Validación mal planteada si SMOTE está fuera del CV</h2><p>Step 14:</p><pre><code>cross_val_score(best_model, X_train_balanced, y_train_balanced)
+</code></pre><p>Esto está mal conceptualmente.</p><p>Porque:</p><p>SMOTE se hizo antes del CV.</p><p>Entonces:</p><p>folds ven datos sintéticos derivados de otros folds.</p><p>✔ Correcto:</p><p>SMOTE dentro del pipeline<br>CV sobre pipeline</p><p>Ejemplo correcto:</p><pre><code>Pipeline(
+  SMOTE,
+  scaler,
+  model
+)
+cross_val_score
+</code></pre><p>Este error es importante.</p><hr><h2>⚠️ 7. Posible error en selección de modelo por F1 sin mirar ROC / PR</h2><p>Estás usando:</p><pre><code>sort_values('F1-Score')
+</code></pre><p>En fraude:</p><ul><li><p>dataset desbalanceado</p></li><li><p>F1 puede engañar</p></li><li><p>ROC-AUC o PR-AUC más robusto</p></li></ul><p>No es error, pero es débil.</p><hr><h2>⚠️ 8. Posible problema: usar DecisionTree con SMOTE sin regularizar fuerte</h2><pre><code>DecisionTree(max_depth=5)
+</code></pre><p>OK</p><p>pero si SMOTE genera ruido → árbol memoriza.</p><p>No crítico, pero hay riesgo.</p><hr><h2>⚠️ 9. No vi feature importance real ni análisis de correlación profundo</h2><p>Para fraude profesional se hace:</p><ul><li><p>SHAP</p></li><li><p>permutation importance</p></li><li><p>correlation heatmap</p></li><li><p>leakage detection</p></li></ul><p>Tu pipeline es correcto nivel Kaggle básico, no nivel production.</p><hr><h2>⚠️ 10. Función predict puede romper si encoding cambia</h2><p>En Step 16:</p><pre><code>predict_fraud(transaction_data, model, scaler, encoders)
+</code></pre><p>Si no guardas exactamente:</p><ul><li><p>columnas</p></li><li><p>orden</p></li><li><p>dtype</p></li><li><p>encoder mapping</p></li></ul><p>→ error en producción.</p><p>Esto pasa mucho.</p><hr><h1>✅ VEREDICTO PROFESIONAL</h1><p>Nivel del notebook:</p>
+Nivel | Evaluación
+-- | --
+estructura | ✅ buena
+legibilidad | ✅ buena
+pipeline ML | ⚠️ intermedio
+rigor estadístico | ⚠️ medio
+riesgo de leakage | ❌ alto
+target correcto | ❌ dudoso
+validación correcta | ⚠️ parcial
+producción real | ❌ no listo
