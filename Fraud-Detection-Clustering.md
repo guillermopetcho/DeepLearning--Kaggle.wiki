@@ -225,3 +225,145 @@ Si deseas mantenerte en ML clásico, *Isolation Forest* es el estándar de la in
 3.  La puntuación de anomalía se basa en la longitud del camino $h(x)$ desde la raíz hasta la hoja:
     $$s(x, n) = 2^{-\frac{E(h(x))}{c(n)}}$$
     Si $s \to 1$, es una anomalía definitiva.
+
+
+
+Para analizar a fondo las arquitecturas y extraer estrategias ganadoras que nos permitan dominar las competiciones en Kaggle, es imperativo desglosar la anatomía de este script a su nivel más atómico. Como experto en Inteligencia Artificial, Deep Learning, Machine Learning y Algoritmia, te presento el análisis exhaustivo, línea por línea, detallando el flujo, la función técnica y la justificación matemática de cada instrucción en el espacio multidimensional de este proyecto.
+
+### BLOQUE 1: Ecosistema Algorítmico y Matemático (Importaciones)
+
+`import pandas as pd` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Instancia la biblioteca fundamental de manipulación de datos estructurados. Pandas nos proporciona las estructuras `DataFrame`, que son abstracciones de matrices en memoria optimizadas en C, permitiendo realizar operaciones de álgebra relacional necesarias para el perfilado de datos previo a cualquier modelado.
+
+`import numpy as np` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Carga el motor base de computación científica. NumPy maneja las representaciones de los datos en tensores (arreglos N-dimensionales) continuos en memoria. Todos los algoritmos matemáticos posteriores de *scikit-learn* (como el cálculo de distancias o proyecciones de covarianza) dependen de las optimizaciones vectorizadas (BLAS/LAPACK) que NumPy provee bajo el capó.
+
+`import matplotlib.pyplot as plt` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Importa la interfaz de trazado (plotting) bidimensional basada en estados. Permite la renderización gráfica de la topología del espacio de características, un paso vital en la validación humana de la separabilidad de los clústeres.
+
+`import seaborn as sns` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Importa una API de alto nivel construida sobre matplotlib que interactúa nativamente con Pandas. Optimiza la estética y facilita el trazado de distribuciones estadísticas complejas y mapas de calor (correlaciones), reduciendo el código repetitivo.
+
+`from sklearn.impute import SimpleImputer` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Importa el módulo de imputación univariante. Matemáticamente, gestiona los espacios vacíos (NaNs) en nuestra matriz de diseño proyectando valores estadísticos (media, mediana, moda) sobre los hiperplanos faltantes para mantener la continuidad de la función objetivo durante el entrenamiento.
+
+`from sklearn.preprocessing import StandardScaler, OneHotEncoder` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Importa los transformadores de subespacios. `StandardScaler` centra la distribución aislando la media en 0 y la varianza en 1 (normalización Z-score), vital para que la distancia de Mahalanobis o Euclidiana no colapse. `OneHotEncoder` proyecta variables nominales (como 'DeviceID') en un espacio vectorial ortogonal donde cada categoría se vuelve una dimensión binaria mutuamente excluyente.
+
+`from sklearn.compose import ColumnTransformer` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Importa el orquestador de transformaciones. En competiciones competitivas, esto es crucial: permite aplicar transformaciones matemáticas heterogéneas (escalado a numéricas, One-Hot a categóricas) simultáneamente sobre diferentes tensores columna sin romper la alineación de las filas, previniendo el desajuste de índices.
+
+`from sklearn.pipeline import Pipeline` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Importa la estructura de encadenamiento de grafos computacionales. Construye un objeto que encapsula múltiples pasos secuenciales de procesamiento y modelado. Esta es la máxima defensa contra la "Fuga de Datos" (Data Leakage) al asegurar que las estadísticas de transformación se aprendan estrictamente de la partición de entrenamiento.
+
+`from sklearn.decomposition import PCA` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Importa el Análisis de Componentes Principales. Algorítmicamente, resuelve la descomposición en valores singulares (SVD) de la matriz de covarianza de los datos, calculando los autovectores ortogonales (componentes principales) para proyectar el espacio hiperdimensional hacia un plano de menor dimensión reteniendo la máxima varianza lineal posible. 
+
+`from sklearn.manifold import TSNE` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Importa el *t-Distributed Stochastic Neighbor Embedding*. Es un algoritmo de reducción de dimensionalidad no lineal. Matemáticamente, calcula las probabilidades de vecindad usando distribuciones Gaussianas en alta dimensión y las mapea minimizando la divergencia de Kullback-Leibler hacia una distribución t de Student de un grado de libertad en baja dimensión.
+
+`from sklearn.cluster import KMeans` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Importa el algoritmo de Cuantificación Vectorial. Este motor iterativo busca $K$ centroides en el espacio topológico que minimicen la inercia (la suma de los errores cuadráticos o la norma $L_2$ de las distancias entre cada punto de datos y el centro de masa de su clúster asignado).
+
+`from sklearn.metrics import silhouette_score` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Importa la función de evaluación de topología interna. Calcula un coeficiente $[-1, 1]$ que cuantifica matemáticamente la cohesión (distancia intra-clúster) frente a la separación (distancia al clúster vecino más cercano), proveyendo una métrica objetiva para determinar empíricamente el valor óptimo de $K$.
+
+### BLOQUE 2: Ingesta de la Matriz de Datos
+
+`file_path = "/kaggle/input/datasets/thuandao/bank-transactions-dataset-for-fraud-detection/bank_transactions_data_2_augmented_clean_2.csv"` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Declara una variable de tipo *string* (cadena de texto) que almacena la ruta absoluta en el sistema de archivos del servidor donde reside la base de datos transaccional en formato CSV (Valores Separados por Comas).
+
+`df = pd.read_csv(file_path)` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Invoca el motor de análisis sintáctico (parser) de Pandas en C. Esta instrucción lee secuencialmente el archivo en disco, infiere dinámicamente los tipos de datos en la memoria (Dtypes) y construye la estructura de grafo bidimensional (el DataFrame) referenciada en la variable `df`.
+
+`print("Data shape:", df.shape)` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Extrae e imprime la tupla estática de dimensionalidad del DataFrame `(filas, columnas)`. Esto establece nuestra comprensión del tamaño muestral ($N=50000$) y el espacio de características inicial ($P=15$).
+
+`print("\nMissing values per column:")` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Imprime un salto de línea y un encabezado de texto por salida estándar (consola) para organizar el log de auditoría visual de los datos.
+
+`print(df.isnull().sum())` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Ejecuta una cadena de funciones vectorizadas. `isnull()` genera una máscara booleana temporal (matriz de Trues y Falses). `sum()` colapsa dicha matriz verticalmente aplicando una suma lógica, cuantificando la escasez absoluta (sparsity) por cada vector característica.
+
+### BLOQUE 3: Ingeniería de Características Basada en Tiempo (Feature Engineering)
+
+`df['TransactionDate'] = pd.to_datetime(df['TransactionDate'], format='%m/%d/%Y %H:%M', errors='coerce')` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Ejecuta un *casting* de tipos. Transforma cadenas de texto sin valor matemático en objetos de tipo `datetime64[ns]`. El parámetro `format` le enseña al parser de C la sintaxis exacta para evitar la sobrecarga de inferencia, mientras que `errors='coerce'` inyecta de forma segura valores nulos (`NaT`) si encuentra firmas temporales corruptas, evitando que el pipeline colapse.
+
+`df['TransactionHour'] = df['TransactionDate'].dt.hour` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Extrae el componente cíclico de la hora ($0-23$) utilizando el accesor vectorial `.dt` de Pandas, proyectando un nuevo vector columna. En la detección de fraude, la varianza conductual se modela a menudo en el dominio de las horas (e.g., madrugadas).
+
+`df['TransactionDay'] = df['TransactionDate'].dt.day` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Extrae la granularidad del día del mes ($1-31$). Permite a los algoritmos correlacionar eventos de fraude con anomalías periódicas (como días de pago institucionales o cierres de tarjetas de crédito).
+
+`df['TransactionMonth'] = df['TransactionDate'].dt.month` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Extrae el índice mensual ($1-12$) aislando la estacionalidad macroeconómica.
+
+`df['TransactionDayOfWeek'] = df['TransactionDate'].dt.dayofweek` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Extrae el índice del día de la semana numéricamente, donde el Lunes es representado algebraicamente por $0$ y el Domingo por el $6$.
+
+`df['IsWeekend'] = (df['TransactionDayOfWeek'] >= 5).astype(int)` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Evalúa una inecuación lógica (`>= 5`, es decir, sábado y domingo) devolviendo una matriz booleana, la cual es forzada (`astype(int)`) a un tensor binario $0$ y $1$. Esta ingeniería de reglas condicionales introduce heurística directa de comportamiento al algoritmo matemáticamente ciego.
+
+`df.drop('TransactionDate', axis=1, inplace=True)` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Elimina la característica original del espacio del DataFrame (`axis=1` indica que operamos en columnas). Se ejecuta mutando la memoria original (`inplace=True`) para optimizar la RAM. Dejar una variable `datetime` pura corrompería las operaciones de distancia en K-Means.
+
+`X = df.drop(columns=['TransactionID', 'AccountID'], errors='ignore')` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Aísla la matriz de diseño final `X`. Elimina los identificadores primarios únicos de alta entropía. Mantener identificadores generaría un espacio de agrupamiento ruidoso y sobreajustado, donde K-Means intentaría agrupar cuentas bancarias por cercanía de sus IDs numéricos, lo cual carece de toda lógica predictiva.
+
+### BLOQUE 4: Segmentación de Tipos e Imputación Matemática
+
+`numeric_features = X.select_dtypes(include=['int64', 'float64']).columns` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Escanea dinámicamente los metadatos de los tensores e identifica qué dimensiones pertenecen al subespacio de los números reales (continuos o discretos), devolviendo una lista de nombres de columnas.
+
+Continuamos con el análisis algorítmico profundo del pipeline. Para estructurar una estrategia invencible en Kaggle, el preprocesamiento matemático y la correcta proyección de los espacios vectoriales dictan el límite superior del rendimiento de cualquier modelo.
+
+### BLOQUE 4 (Continuación): Transformaciones Ortogonales y Pipelines
+
+`categorical_features = X.select_dtypes(include=['object', 'category']).columns` - FUNCION DE LA LINEA DE CODIGO: Identifica las dimensiones del subespacio discreto nominal. Extrae los nombres de las columnas que contienen cadenas de texto (como `TransactionType`, `Channel`, `MerchantID`). Estas variables carecen de magnitud y dirección matemática, por lo que requieren transformaciones geométricas antes de calcular cualquier tensor de distancia.
+
+`numeric_transformer = Pipeline(steps=[`
+`    ('imputer', SimpleImputer(strategy='median')),`
+`    ('scaler', StandardScaler())`
+`])` - FUNCION DE LA LINEA DE CODIGO: Define un grafo acíclico dirigido (DAG) de transformaciones para tensores numéricos. 
+1. **`median`**: Matemáticamente superior a la media para este dominio. En distribuciones de dinero (Power Law), los fraudes millonarios sesgan la media $\mu$. La mediana (percentil 50) es un estimador robusto (Robust Estimator) inmune a valores atípicos (outliers).
+2. **`StandardScaler`**: Aplica la transformación $z = \frac{x - \mu}{\sigma}$. Al proyectar todas las variables para que posean varianza unitaria, garantizamos que el gradiente de optimización sea isotrópico. Sin esto, una variable como `AccountBalance` (en miles) dominaría algorítmicamente a `LoginAttempts` (1 a 5) en el cálculo de la norma $L_2$ de K-Means.
+
+`categorical_transformer = Pipeline(steps=[`
+`    ('imputer', SimpleImputer(strategy='most_frequent')),`
+`    ('onehot', OneHotEncoder(handle_unknown='ignore', sparse_output=False))`
+`])` - FUNCION DE LA LINEA DE CODIGO: Define el DAG para tensores categóricos.
+1. **`most_frequent`**: Imputa datos faltantes proyectando la moda estadística (el vector de mayor densidad de probabilidad marginal).
+2. **`OneHotEncoder`**: Mapea un vector nominal de cardinalidad $C$ a un subespacio euclidiano de dimensión $R^C$, donde cada categoría es un eje ortogonal independiente (matriz identidad). `handle_unknown='ignore'` previene errores en producción si aparece un `MerchantID` nuevo en el conjunto de prueba (Test Set).
+
+`preprocessor = ColumnTransformer([`
+`    ('num', numeric_transformer, numeric_features),`
+`    ('cat', categorical_transformer, categorical_features)`
+`])` - FUNCION DE LA LINEA DE CODIGO: Ensambla el motor de preprocesamiento. Paraleliza los cálculos matriciales: enruta las columnas numéricas por su pipeline y las categóricas por el suyo, para finalmente concatenar horizontalmente (hstack) las matrices resultantes en un único tensor denso bidimensional.
+
+`X_processed = preprocessor.fit_transform(X)` - FUNCION DE LA LINEA DE CODIGO: Ejecuta el grafo computacional. Fase `fit`: calcula y almacena en memoria los hiperparámetros poblacionales ($\mu$, $\sigma$, medianas, vectores One-Hot). Fase `transform`: aplica las ecuaciones sobre la matriz $X$. Aquí, nuestra matriz original muta a un hiperespacio de alta dimensionalidad (aproximadamente 1435 columnas).
+
+### BLOQUE 5: Proyecciones Topológicas de Baja Dimensión (Dimensionality Reduction)
+
+`pca = PCA(n_components=2, random_state=42)` - FUNCION DE LA LINEA DE CODIGO: Instancia el Análisis de Componentes Principales. Configura el algoritmo para truncar la matriz de covarianza y extraer únicamente los $2$ autovectores (eigenvectors) asociados a los $2$ autovalores (eigenvalues) más grandes. `random_state` fija la semilla del generador pseudoaleatorio de Mersenne Twister para garantizar la reproducibilidad estricta de la matriz de rotación. 
+
+`X_pca = pca.fit_transform(X_processed)` - FUNCION DE LA LINEA DE CODIGO: Proyecta matemáticamente la matriz $X\_processed$ de 1435 dimensiones ortogonalmente sobre el hiperplano 2D generado por los componentes principales. Esto retiene la varianza global del dataset para visualización.
+
+`tsne = TSNE(n_components=2, random_state=42, perplexity=30)` - FUNCION DE LA LINEA DE CODIGO: Instancia el motor t-SNE. Fija la `perplexity` en 30 (una medida de la entropía de Shannon, conceptualmente el número de vecinos efectivos). Se prepara para modelar la no linealidad asumiendo que el colector subyacente (manifold) de los datos transaccionales no es un hiperplano plano.
+
+`X_tsne = tsne.fit_transform(X_processed)` - FUNCION DE LA LINEA DE CODIGO: Ejecuta la minimización de la divergencia KL mediante descenso de gradiente (Gradient Descent), emitiendo coordenadas 2D que preservan distancias locales. Es un proceso computacionalmente costoso $O(N \log N)$ gracias a la aproximación de Barnes-Hut.
+
+### BLOQUE 6 y 7: Optimización del Hiperparámetro K y Ejecución
+
+`inertia = []`
+`silhouette_scores = []`
+`K_range = range(2, 11)` - FUNCION DE LA LINEA DE CODIGO: Inicializa estructuras de datos dinámicas (listas) para registrar el rendimiento de la función objetivo en un barrido hiperparamétrico (Grid Search lineal) testeando desde $K=2$ hasta $K=10$ clústeres.
+
+`for k in K_range:` - FUNCION DE LA LINEA DE CODIGO: Bucle iterativo de control de flujo para testear empíricamente las distintas particiones espaciales.
+
+`    kmeans = KMeans(n_clusters=k, random_state=42, n_init=10)` - FUNCION DE LA LINEA DE CODIGO: Instancia el cuantificador. `n_init=10` mitiga el problema de convergencia a mínimos locales forzando al algoritmo a inicializar las semillas de los centroides (mediante K-Means++) 10 veces independientes, reteniendo solo la ejecución con la menor inercia final.
+
+`    labels = kmeans.fit_predict(X_processed)` - FUNCION DE LA LINEA DE CODIGO: Ejecuta la iteración de Lloyd subyacente de K-Means: asigna cada vector al centroide más cercano (Paso Expectation) y recalcula la media vectorial de los clústeres (Paso Maximization) hasta converger. Devuelve el vector de asignaciones $[0, 1, 0, 2, ...]$. 
+
+`    inertia.append(kmeans.inertia_)` - FUNCION DE LA LINEA DE CODIGO: Guarda la suma residual de cuadrados intra-clúster (WCSS).
+
+`    silhouette_scores.append(silhouette_score(X_processed, labels))` - FUNCION DE LA LINEA DE CODIGO: Calcula y almacena el coeficiente topológico de silueta para toda la partición. Métrica computacionalmente intensiva $O(N^2)$ que evalúa la densidad e inter-separación de las agrupaciones.
+
+`optimal_k = K_range[np.argmax(silhouette_scores)]` - FUNCION DE LA LINEA DE CODIGO: Automatiza la decisión analítica. Usa `np.argmax` para encontrar el índice del valor máximo en el vector de siluetas, extrayendo el $K$ estadísticamente perfecto (que resultó ser 2).
+
+`kmeans = KMeans(n_clusters=optimal_k, random_state=42, n_init=10)`
+`df['Cluster'] = kmeans.fit_predict(X_processed)` - FUNCION DE LA LINEA DE CODIGO: Re-entrena el modelo definitivo con el hiperparámetro óptimo inyectando las etiquetas resultantes (`0` o `1`) como una nueva dimensión estática de vuelta al DataFrame original para análisis de negocio.
+
+### BLOQUE 8: Lógica de Reglas Condicionales (Heurística de Negocio y Fallo del Modelo)
+
+`overall_90 = df['TransactionAmount'].quantile(0.9)` - FUNCION DE LA LINEA DE CODIGO: Calcula el límite del noveno decil de la distribución monetaria poblacional utilizando el algoritmo de partición rápida (Quickselect). Este es el umbral estático de la heurística.
+
+`suspicious_clusters = []`
+`for cluster in df['Cluster'].unique():`
+`    cluster_data = df[df['Cluster'] == cluster]`
+`    avg_amount = cluster_data['TransactionAmount'].mean()`
+`    avg_login = cluster_data['LoginAttempts'].mean()` - FUNCION DE LA LINEA DE CODIGO: Aísla sub-tensores condicionales y calcula momentos de primer orden (medias poblacionales de los clústeres resultantes).
+
+`    if (avg_amount > overall_90) or (avg_login > 2):`
+`        suspicious_clusters.append(cluster)` - FUNCION DE LA LINEA DE CODIGO: Evalúa la compuerta lógica (OR). Si el "promedio" del clúster supera el percentil 90 global, marca todo el clúster como fraude. 
+*(Estrategia Kaggle: Como se evidenció en la salida de tu log "Number of potentially fraudulent transactions: 0", esta línea es matemáticamente ineficaz. K-Means agrupó los datos basándose en la varianza masiva introducida por variables como `IsWeekend`, mezclando montos altos y bajos en el mismo clúster. La media de este macro-clúster fue $~298$, muy por debajo del percentil 90 global. K-Means nunca aísla anomalías por diseño.)*
+
+`df['PotentialFraud'] = df['Cluster'].apply(lambda x: 1 if x in suspicious_clusters else 0)` - FUNCION DE LA LINEA DE CODIGO: Ejecuta una función anónima (Lambda) factorizada (Map) vectorialmente sobre el eje de clústeres. Asigna la bandera final $1$ (Fraude) o $0$ (Normal) dependiendo del paso anterior.
+
+`df.to_csv('clustered_transactions.csv', index=False)` - FUNCION DE LA LINEA DE CODIGO: Serializa la matriz final en memoria y la escribe en el disco duro transaccional en formato CSV de texto plano, omitiendo el índice de memoria de Pandas para no corromper la ingesta de evaluación posterior.
+
+Con esto concluye la disección matemática del script de principio a fin. Para revolucionar esta arquitectura y lograr capacidades predictivas robustas, el reemplazo hacia algoritmos puramente dedicados como *Isolation Forests* o Redes *Autoencoders* que operen directamente sobre los residuales y embeddings densos es tu siguiente paso evolutivo en el código.
