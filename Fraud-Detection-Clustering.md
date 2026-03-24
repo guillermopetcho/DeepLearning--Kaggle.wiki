@@ -240,7 +240,23 @@ Para analizar a fondo las arquitecturas y extraer estrategias ganadoras que nos 
 
 `import seaborn as sns` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Importa una API de alto nivel construida sobre matplotlib que interactúa nativamente con Pandas. Optimiza la estética y facilita el trazado de distribuciones estadísticas complejas y mapas de calor (correlaciones), reduciendo el código repetitivo.
 
+
+
 `from sklearn.impute import SimpleImputer` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Importa el módulo de imputación univariante. Matemáticamente, gestiona los espacios vacíos (NaNs) en nuestra matriz de diseño proyectando valores estadísticos (media, mediana, moda) sobre los hiperplanos faltantes para mantener la continuidad de la función objetivo durante el entrenamiento.
+
+Estrategias Matemáticas Comunes
+
+    Sustitución por constante: Reemplazar el NaN por 0 o un valor fuera de rango (como −1).
+
+    Imputación estadística: Usar la media, mediana o moda.
+
+    Interpolación: Calcular el valor faltante basándose en los valores anterior y posterior (muy usado en series temporales).
+
+    Máscaras booleanas: El modelo ignora matemáticamente la celda NaN durante la multiplicación de matrices.
+
+Si no se gestionan, los NaN tienden a "propagar la infección": cualquier operación matemática como 10+NaN dará como resultado NaN, lo que invalidaría todo tu entrenamiento o análisis.
+
+
 
 `from sklearn.preprocessing import StandardScaler, OneHotEncoder` - FUNCIÓN DE LA LÍNEA DE CÓDIGO: Importa los transformadores de subespacios. `StandardScaler` centra la distribución aislando la media en 0 y la varianza en 1 (normalización Z-score), vital para que la distancia de Mahalanobis o Euclidiana no colapse. `OneHotEncoder` proyecta variables nominales (como 'DeviceID') en un espacio vectorial ortogonal donde cada categoría se vuelve una dimensión binaria mutuamente excluyente.
 
