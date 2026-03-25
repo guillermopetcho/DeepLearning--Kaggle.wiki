@@ -363,6 +363,62 @@ A continuación, la disección de las primeras fases operativas del código:
 
 `print("\n📋 Dataset Info:")` - **FUNCIÓN DE LA LÍNEA DE CÓDIGO:** Imprime un encabezado indicando que se mostrará la información técnica del dataset. El `\n` genera un salto de línea previo.
 
+Este fragmento de código es una técnica clásica y sumamente útil en la ingeniería de datos y el desarrollo de pipelines de Machine Learning. Su propósito principal es **interceptar y capturar la salida estándar** de una función (en este caso, los metadatos de un DataFrame de Pandas) para almacenarla en una variable de texto en la memoria RAM, en lugar de que simplemente se imprima en la consola. 
+
+A continuación, desglosaré el flujo de datos, el manejo de memoria y la lógica detrás de cada instrucción.
+
+---
+
+### Corrección Sintáctica Inicial
+Antes de profundizar, es importante notar que en tu bloque hay dos instrucciones fusionadas. El código correctamente formateado para Python se lee así:
+
+```python
+import io
+buffer = io.StringIO()
+df.info(buf=buffer)
+info_str = buffer.getvalue()
+print(info_str)
+```
+
+---
+
+### Análisis Detallado del Flujo y Código
+
+#### 1. `import io`
+El módulo `io` es parte de la biblioteca estándar de Python y provee las herramientas principales para el manejo de flujos de entrada y salida (I/O streams). En programación avanzada, tratamos a la memoria, los archivos en disco y las conexiones de red de forma abstracta como "flujos" (streams). Importar este módulo nos permite crear objetos que emulan el comportamiento de un archivo físico sin la latencia de interactuar con el disco duro (I/O bound operations).
+
+#### 2. `buffer = io.StringIO()`
+Aquí instanciamos un objeto de la clase `StringIO`. 
+* **¿Qué es?** Es un búfer de memoria. Actúa exactamente como un archivo de texto abierto en modo escritura/lectura, pero existe **exclusivamente en la memoria RAM**.
+* **¿Por qué usarlo?** En el procesamiento de datos, escribir en el disco físico (`.txt` o `.log`) es computacionalmente costoso y lento. `StringIO` nos permite mantener las operaciones a la velocidad de la memoria principal, lo cual es crítico cuando procesamos flujos masivos de datos o ejecutamos pipelines de validación en tiempo real.
+
+#### 3. `df.info(buf=buffer)`
+Esta es la operación central. `df` representa un objeto `pandas.DataFrame`.
+* **El método `info()`:** Calcula metadatos críticos del dataset: tipos de datos (dtypes), conteo de valores no nulos, y el uso exacto de la memoria.
+* **El parámetro `buf`:** Por defecto, `df.info()` envía su flujo de texto directamente a `sys.stdout` (tu consola o terminal). Al pasarle `buf=buffer`, estamos **redireccionando ese flujo**. Le decimos a Pandas: *"No imprimas esto en la pantalla; escribe todos los caracteres secuencialmente dentro de nuestro objeto `StringIO`"*.
+
+> **Nota de Ingeniería de Datos:** Redireccionar la salida es fundamental en sistemas de producción. Una consola no persiste información, pero un búfer nos permite capturar reportes de calidad de datos para automatizaciones posteriores.
+
+#### 4. `info_str = buffer.getvalue()`
+Una vez que Pandas termina de escribir en el búfer de memoria, necesitamos extraer esa información.
+* El método `getvalue()` lee el contenido íntegro del búfer desde el principio hasta el final y lo devuelve como un único objeto de tipo `string` (cadena de texto). 
+* Ahora, toda la tabla de metadatos que usualmente ves en tu Jupyter Notebook está contenida dentro de la variable `info_str`, lista para ser manipulada mediante código.
+
+#### 5. `print(info_str)`
+Finalmente, imprimimos la cadena en la consola. Si bien este paso replica lo que `df.info()` habría hecho originalmente por sí solo, en un escenario real de Machine Learning esta línea suele reemplazarse por operaciones más complejas.
+
+---
+
+### Casos de Uso en Machine Learning y Data Engineering
+
+Extraer esta información a una cadena de texto abre la puerta a múltiples automatizaciones en tus proyectos:
+
+* **Manejo de Logs (Logging):** En lugar de usar `print`, puedes enviar `info_str` a un archivo `.log` o a un sistema de monitoreo (como Datadog o ELK) utilizando el módulo `logging` de Python. Esto deja un registro auditable del estado del dataset antes de entrar a una red neuronal.
+* **Validación de Datos (Data Quality):** Puedes aplicar expresiones regulares (`regex`) sobre `info_str` para extraer el uso exacto de memoria en Megabytes o detectar automáticamente si hay columnas con valores nulos antes de pasar el tensor al modelo.
+* **APIs y Microservicios:** Si estás sirviendo un modelo a través de FastAPI o Flask, no puedes devolver un `print()` al cliente. Al capturar la salida en `info_str`, puedes empaquetarla en un JSON y enviarla como respuesta HTTP.
+
+
+
 `print("-" * 40)` - **FUNCIÓN DE LA LÍNEA DE CÓDIGO:** Imprime una línea divisoria sutil de 40 guiones.
 
 `df.info()` - **FUNCIÓN DE LA LÍNEA DE CÓDIGO:** Invoca un método fundamental de Pandas que imprime un resumen conciso del DataFrame: el número total de filas (índice), el número de columnas, los nombres de las columnas, la cantidad de valores no nulos (Non-Null Count) por cada una y el tipo de dato subyacente (`int64`, `float64`, u `object` para strings). Estrategia: Es el primer escaneo rápido para detectar valores perdidos (NaNs).
